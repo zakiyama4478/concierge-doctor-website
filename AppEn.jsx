@@ -205,7 +205,7 @@ export default function AppEn() {
                   This book is published in Japanese only. No English edition is currently available.
                 </p>
                 <p className="book-feature-desc">
-                  Physicians who practice concierge medicine explain, in accessible terms, the membership-based model of care that has spread in the United States, and its potential in Japan as a new option that complements insurance-based care. The book includes a dialogue among physicians and a collection of real cases from a pioneering practitioner.
+                  Physicians involved in concierge medicine explain, in accessible terms, the membership-based model of care that has spread in the United States, and its potential in Japan as a new option that complements insurance-based care. The book includes a dialogue among physicians and a collection of real cases from a pioneering practitioner.
                 </p>
                 <dl className="book-meta">
                   <dt>Authors</dt>

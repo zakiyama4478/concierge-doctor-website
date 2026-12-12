@@ -5,6 +5,13 @@ import { BOOK_URL, BOOK_RELEASED, useReveal } from "./shared.js";
 // 申込フォームURL(変更時はここだけ書き換えればOK)
 const FORM_URL = "https://forms.gle/L8gqrbv6Ms9x7BC8A";
 
+// 出版社(書肆侃侃房)の書籍ページ
+const PUBLISHER_URL = "https://www.kankanbou.com/books/life/0749";
+
+// 尾形裕也先生の推薦の言葉。本文を入れると書籍紹介に表示される(空のあいだは表示しない)
+const RECOMMENDATION =
+  "「コンシェルジュ医療」について実践している医師たちがわかりやすく解説した一書。国際的にも評価の高いわが国の皆保険体制を「補完」する1つの選択肢として、コンシェルジュ医療の今後が注目される。";
+
 export default function App() {
   useReveal();
 
@@ -38,7 +45,7 @@ export default function App() {
         {/* ============ 新刊のお知らせ ============ */}
         <aside className="book-band" aria-label="新刊のお知らせ">
           <div className="book-band-in">
-            <a className="book-cover" href={BOOK_URL} target="_blank" rel="noopener">
+            <a className="book-cover" href="#book">
               <img
                 src="/book-cover.jpg"
                 width="240"
@@ -153,6 +160,66 @@ export default function App() {
               <span className="nb">個の挑戦を、</span>
               <span className="nb">医療の選択肢へ。</span>
             </p>
+          </div>
+        </section>
+
+        {/* ============ 書籍の紹介 ============ */}
+        <section className="book-sec" id="book">
+          <div className="wrap">
+            <span className="sec-label reveal">Publication</span>
+            <h2 className="reveal">協会の書籍</h2>
+            <div className="book-feature reveal">
+              <a className="book-feature-cover" href={BOOK_URL} target="_blank" rel="noopener">
+                <img
+                  src="/book-cover.jpg"
+                  width="240"
+                  height="352"
+                  alt="書籍『理想の医療につながる新しい選択肢、コンシェルジュ医療』の表紙"
+                />
+              </a>
+              <div className="book-feature-body">
+                <h3>
+                  <span className="nb">理想の医療につながる</span>
+                  <span className="nb">新しい選択肢、</span>
+                  <span className="nb">コンシェルジュ医療</span>
+                </h3>
+                <p className="book-feature-en" lang="en">
+                  Concierge Medicine: A New Choice for Better Healthcare
+                </p>
+                <p className="book-feature-desc">
+                  コンシェルジュ医療に関わる医師たちが、その考え方と仕組み、そして日本の医療制度の中での位置づけを解説した一冊です。米国での成り立ちから、医師同士の対談、実際の症例まで、患者に寄り添う医療のかたちを具体的にご紹介します。
+                </p>
+                {RECOMMENDATION && (
+                  <blockquote className="book-reco">
+                    <span className="book-reco-label">推薦の言葉</span>
+                    <p>{RECOMMENDATION}</p>
+                    <cite>尾形裕也 先生(九州大学名誉教授)</cite>
+                  </blockquote>
+                )}
+                <dl className="book-meta">
+                  <dt>著者</dt>
+                  <dd>
+                    <span className="nb">パーソナルドクターJ(産婦人科医)、</span>
+                    <span className="nb">中村信太朗(医師・弁護士)、</span>
+                    <span className="nb">山﨑龍一(精神科医)</span>
+                  </dd>
+                  <dt>出版社</dt>
+                  <dd>書肆侃侃房</dd>
+                  <dt>発売日</dt>
+                  <dd>2026年12月20日</dd>
+                  <dt>仕様</dt>
+                  <dd>四六判・並製・208ページ/本体2,000円+税</dd>
+                  <dt>ISBN</dt>
+                  <dd>978-4-86385-749-0</dd>
+                </dl>
+                <a className="btn btn-primary" href={BOOK_URL} target="_blank" rel="noopener">
+                  {BOOK_RELEASED ? "Amazonで購入する" : "Amazonで予約する"}
+                </a>
+                <a className="book-publisher-link" href={PUBLISHER_URL} target="_blank" rel="noopener">
+                  出版社の書籍ページ(目次・著者紹介)→
+                </a>
+              </div>
+            </div>
           </div>
         </section>
 
