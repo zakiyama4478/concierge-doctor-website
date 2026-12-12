@@ -1,30 +1,12 @@
-import React, { useEffect } from "react";
+import React from "react";
 import { createRoot } from "react-dom/client";
+import { BOOK_URL, BOOK_RELEASED, useReveal } from "./shared.js";
 
 // 申込フォームURL(変更時はここだけ書き換えればOK)
 const FORM_URL = "https://forms.gle/L8gqrbv6Ms9x7BC8A";
 
-// 協会書籍(Amazon)。発売日を過ぎると表示が「予約受付中」→「好評発売中」に自動で切り替わる
-const BOOK_URL = "https://www.amazon.co.jp/dp/4863857497";
-const BOOK_RELEASED = new Date() >= new Date("2026-12-20T00:00:00+09:00");
-
 export default function App() {
-  // スクロール出現アニメーション
-  useEffect(() => {
-    const io = new IntersectionObserver(
-      (entries) => {
-        entries.forEach((e) => {
-          if (e.isIntersecting) {
-            e.target.classList.add("on");
-            io.unobserve(e.target);
-          }
-        });
-      },
-      { threshold: 0.12 }
-    );
-    document.querySelectorAll(".reveal").forEach((el) => io.observe(el));
-    return () => io.disconnect();
-  }, []);
+  useReveal();
 
   return (
     <>
@@ -42,6 +24,7 @@ export default function App() {
               <li><a href="#flow">参加の流れ</a></li>
               <li><a href="#trust">協会について</a></li>
               <li><a href="#faq">FAQ</a></li>
+              <li><a href="/en/" hrefLang="en" lang="en">English</a></li>
             </ul>
           </nav>
           <a className="header-cta" href={FORM_URL} target="_blank" rel="noopener">
@@ -389,6 +372,10 @@ export default function App() {
           <p style={{ marginTop: "14px" }}>
             <a href="privacy.html" style={{ color: "rgba(255,255,255,.8)" }}>
               プライバシーポリシー
+            </a>
+            <span style={{ margin: "0 .8em", opacity: 0.4 }}>|</span>
+            <a href="/en/" hrefLang="en" lang="en" style={{ color: "rgba(255,255,255,.8)" }}>
+              English
             </a>
           </p>
           <div className="disclaimer">
