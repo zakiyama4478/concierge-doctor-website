@@ -50,9 +50,13 @@ export default function App() {
       <main id="top">
         <div className="hero">
           <div className="wrap">
-            <p className="hero-eyebrow">医師のための認証機関・会員ネットワーク</p>
+            <p className="hero-eyebrow">
+              <span className="nb">医師のための</span>
+              <span className="nb">認証機関・会員ネットワーク</span>
+            </p>
             <h1>
-              <span className="nb">理想の医療に近づくための、</span>
+              <span className="nb">理想の医療に</span>
+              <span className="nb">近づくための、</span>
               <span className="nb"><em>新しい選択肢</em>を。</span>
             </h1>
             <p>
@@ -78,8 +82,12 @@ export default function App() {
             </p>
             <blockquote className="def-quote reveal">
               <span className="nb">コンシェルジュ医療とは、</span>
-              <span className="nb">一人の医師が一人の患者と十分な時間をかけて向き合い、</span>
-              <span className="nb">その人の人生に寄り添って継続的に支える医療のかたちです。</span>
+              <span className="nb">一人の医師が</span>
+              <span className="nb">一人の患者と</span>
+              <span className="nb">十分な時間をかけて向き合い、</span>
+              <span className="nb">その人の人生に寄り添って</span>
+              <span className="nb">継続的に支える</span>
+              <span className="nb">医療のかたちです。</span>
             </blockquote>
             <div className="cards">
               <div className="card reveal">
@@ -245,21 +253,21 @@ export default function App() {
                 <li className="reveal">
                   <span className="no">壱</span>
                   <div>
-                    <strong>患者の利益を、常に最上位に置く</strong>
+                    <strong><span className="nb">患者の利益を、</span><span className="nb">常に最上位に置く</span></strong>
                     <p>コンシェルジュ医療は医師の収益モデルである前に、患者のための選択肢でなければなりません。私たちはすべての基準をこの原則から導きます。</p>
                   </div>
                 </li>
                 <li className="reveal">
                   <span className="no">弐</span>
                   <div>
-                    <strong>公的医療制度への敬意を忘れない</strong>
+                    <strong><span className="nb">公的医療制度への</span><span className="nb">敬意を忘れない</span></strong>
                     <p>保険診療を貶めて自由診療へ誘導するような言動を、協会は認めません。コンシェルジュ医療は制度の代替ではなく、補完です。</p>
                   </div>
                 </li>
                 <li className="reveal">
                   <span className="no">参</span>
                   <div>
-                    <strong>誇張ではなく、誠実な言葉で語る</strong>
+                    <strong><span className="nb">誇張ではなく、</span><span className="nb">誠実な言葉で語る</span></strong>
                     <p>効果の保証、他施設との比較優良、体験談による誘引――医療広告ガイドラインが戒める表現を、会員の発信においても自主基準として避けます。</p>
                   </div>
                 </li>

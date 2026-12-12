@@ -33,7 +33,7 @@
   h2{font-family:var(--serif);font-size:clamp(26px,4vw,36px);font-weight:600;line-height:1.5;letter-spacing:.04em;margin-bottom:28px}
   .lead{font-size:16.5px;color:var(--ink-soft);max-width:680px}
   /* 句読点でのみ改行(文節を分割しない) */
-  .nb{display:inline-block}
+  .nb{display:inline-block;max-width:100%}
 
   /* ============ CTAボタン ============ */
   .btn{display:inline-block;text-decoration:none;font-weight:700;letter-spacing:.08em;text-align:center;transition:opacity .25s,transform .25s}
@@ -53,6 +53,20 @@
   .header-cta{background:var(--navy);color:#fff;text-decoration:none;font-size:13px;font-weight:700;letter-spacing:.08em;padding:10px 22px;border-radius:3px}
   .header-cta:hover{background:var(--gold)}
   @media(max-width:860px){nav{display:none}}
+  /* スマホ:ロゴとボタンを1行に収め、ヘッダーの高さからはみ出さないようにする */
+  @media(max-width:600px){
+    .header-in{padding:0 16px;height:60px;gap:12px}
+    .logo{font-size:13px;letter-spacing:.04em;white-space:nowrap;line-height:1.5}
+    .logo small{font-size:7.5px;letter-spacing:.12em}
+    .header-cta{font-size:12px;padding:8px 14px;white-space:nowrap;flex-shrink:0}
+  }
+  /* iPhone SE(第1世代)など幅320px前後の端末 */
+  @media(max-width:374px){
+    .header-in{padding:0 12px;gap:8px}
+    .logo{font-size:11.5px;letter-spacing:.02em}
+    .logo small{font-size:6.5px;letter-spacing:.06em}
+    .header-cta{font-size:11px;padding:7px 10px;letter-spacing:.04em}
+  }
 
   /* ============ 1. ファーストビュー ============ */
   .hero{background:linear-gradient(160deg,var(--navy) 0%,var(--navy-deep) 70%);color:#fff;padding:180px 0 120px;position:relative;overflow:hidden}
@@ -155,7 +169,10 @@
   @media(max-width:680px){
     section{padding:72px 0}
     .hero{padding:140px 0 88px}
-    .btn-primary{display:block;width:100%}
+    .hero-eyebrow{letter-spacing:.14em}
+    .hero-cta-row{gap:12px}
+    .btn-primary,.btn-ghost{display:block;width:100%}
+    .principles li{grid-template-columns:36px 1fr;gap:12px}
   }
 </style>
 </head>
