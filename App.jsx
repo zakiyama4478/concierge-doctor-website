@@ -4,6 +4,10 @@ import { createRoot } from "react-dom/client";
 // 申込フォームURL(変更時はここだけ書き換えればOK)
 const FORM_URL = "https://forms.gle/L8gqrbv6Ms9x7BC8A";
 
+// 協会書籍(Amazon)。発売日を過ぎると表示が「予約受付中」→「好評発売中」に自動で切り替わる
+const BOOK_URL = "https://www.amazon.co.jp/dp/4863857497";
+const BOOK_RELEASED = new Date() >= new Date("2026-12-20T00:00:00+09:00");
+
 export default function App() {
   // スクロール出現アニメーション
   useEffect(() => {
@@ -48,6 +52,32 @@ export default function App() {
 
       {/* ============ 1. ファーストビュー ============ */}
       <main id="top">
+        {/* ============ 新刊のお知らせ ============ */}
+        <aside className="book-band" aria-label="新刊のお知らせ">
+          <div className="book-band-in">
+            <a className="book-cover" href={BOOK_URL} target="_blank" rel="noopener">
+              <img
+                src="/book-cover.jpg"
+                width="240"
+                height="352"
+                alt="書籍『理想の医療につながる新しい選択肢、コンシェルジュ医療』の表紙"
+              />
+            </a>
+            <span className="book-tag">新刊</span>
+            <p className="book-text">
+              <span className="nb">協会の書籍</span>
+              <span className="nb book-title">『理想の医療につながる新しい選択肢、</span>
+              <span className="nb book-title">コンシェルジュ医療』</span>
+              <span className="nb book-date">
+                {BOOK_RELEASED ? "好評発売中" : "12月20日発売・予約受付中"}
+              </span>
+            </p>
+            <a className="book-btn" href={BOOK_URL} target="_blank" rel="noopener">
+              {BOOK_RELEASED ? "Amazonで購入する" : "Amazonで予約する"} →
+            </a>
+          </div>
+        </aside>
+
         <div className="hero">
           <div className="wrap">
             <p className="hero-eyebrow">

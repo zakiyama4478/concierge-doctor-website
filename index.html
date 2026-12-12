@@ -68,8 +68,29 @@
     .header-cta{font-size:11px;padding:7px 10px;letter-spacing:.04em}
   }
 
+  /* ============ 新刊のお知らせ(ヘッダー直下) ============ */
+  .book-band{margin-top:64px;background:#fff;border-bottom:1px solid var(--gold-light)}
+  .book-band-in{max-width:1040px;margin:0 auto;padding:14px 24px;display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:12px 20px}
+  .book-cover{flex-shrink:0;line-height:0}
+  .book-cover img{width:52px;height:auto;box-shadow:0 2px 8px rgba(27,42,71,.22);border-radius:1px}
+  .book-tag{background:var(--gold);color:#fff;font-size:11.5px;font-weight:700;letter-spacing:.14em;padding:3px 10px;border-radius:2px;flex-shrink:0}
+  .book-text{font-size:14.5px;color:var(--navy);line-height:1.7}
+  .book-title{font-family:var(--serif);font-weight:700}
+  .book-date{display:block;color:var(--gold);font-weight:700;font-size:13.5px}
+  .book-btn{background:var(--navy);color:#fff;text-decoration:none;font-size:13px;font-weight:700;letter-spacing:.06em;padding:9px 20px;border-radius:3px;white-space:nowrap;transition:background .25s}
+  .book-btn:hover{background:var(--gold)}
+  @media(max-width:600px){
+    .book-band{margin-top:60px}
+    .book-band-in{padding:14px 16px;justify-content:flex-start;display:grid;grid-template-columns:64px 1fr;gap:6px 14px;align-items:start}
+    .book-cover{grid-row:span 2}
+    .book-cover img{width:64px}
+    .book-tag{justify-self:start}
+    .book-btn{grid-column:1 / -1;margin-top:6px}
+    .book-btn{flex:1 1 100%;text-align:center;padding:11px 20px}
+  }
+
   /* ============ 1. ファーストビュー ============ */
-  .hero{background:linear-gradient(160deg,var(--navy) 0%,var(--navy-deep) 70%);color:#fff;padding:180px 0 120px;position:relative;overflow:hidden}
+  .hero{background:linear-gradient(160deg,var(--navy) 0%,var(--navy-deep) 70%);color:#fff;padding:120px 0 120px;position:relative;overflow:hidden}
   .hero::after{content:"";position:absolute;right:-120px;top:-120px;width:480px;height:480px;border:1px solid rgba(201,168,106,.25);border-radius:50%}
   .hero::before{content:"";position:absolute;right:-40px;top:40px;width:480px;height:480px;border:1px solid rgba(201,168,106,.12);border-radius:50%}
   .hero .wrap{position:relative;z-index:1}
@@ -168,7 +189,7 @@
 
   @media(max-width:680px){
     section{padding:72px 0}
-    .hero{padding:140px 0 88px}
+    .hero{padding:72px 0 88px}
     .hero-eyebrow{letter-spacing:.14em}
     .hero-cta-row{gap:12px}
     .btn-primary,.btn-ghost{display:block;width:100%}
